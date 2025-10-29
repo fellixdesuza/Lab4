@@ -1,0 +1,15 @@
+TLS handshake explanation
+The TLS handshake data I recorded demonstrates how my device established an encrypted link with cybersec.sangu.edu.ge through the website. The Client Hello message from my computer (client) initiated the process by presenting its available TLS versions and cipher suites. The server responded with a Server Hello message which selected a specific cipher for use.
+The server transmitted its digital certificate to the system after this point. The browser verified that the certificate maintained both validity and trustworthiness. The two devices established a shared secret encryption key through their key exchange process which they used to protect their data exchange. All data exchanged between them became encrypted and protected from outside interference after this point.
+
+MITM protection mechanisms
+TLS stops man-in-the-middle (MITM) attacks by using several protection steps.
+When I connect to a secure website, my browser checks the digital certificate first. This proves that the server is real and trusted by a Certificate Authority. If someone tries to fake the website, the browser will warn me because the certificate will not match.
+During the TLS handshake, both sides also create a unique session key using encryption (like ECDHE). This key is used only for that session and never shared over the network. Even if an attacker listens to the traffic, they cannot read or change the data.
+TLS also uses message authentication codes to check data integrity. That means if someone tries to modify packets, the browser will detect it immediately.
+In short, TLS protects against MITM by verifying the server’s identity, encrypting the connection, and making sure no one can read or change the messages in between.
+
+TLS application in websites
+The server has replayed with Server Hello message to my computer’s Client Hello and starting to build a secure connection.
+In this step, the server chose the TLS version (TLS 1.3) and the cipher suite (TLS_AES_256_GCM_SHA384) that will be used for encryption. This is how both sides agree on the security rules for communication. The digital certificate is not shown in this exact packet, but it is part of the same handshake process and is used to prove that the server is real and trusted.
+After the handshake is done, TLS creates a shared secret key that encrypts all future traffic between my computer and the website. This keeps the data private so that no one can see or change it. In short, this part of the capture shows how TLS starts protecting HTTPS communication by setting up encryption and verifying the server’s identity.
